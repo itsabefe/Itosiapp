@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itosi: every business in Ondo State, starting with Akure</title>
+<meta name="description" content="Search local businesses, see photos and prices, and message the owner on WhatsApp. Starting with Akure.">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:title" content="Itosi: every business in Ondo State, starting with Akure">
+<meta property="og:description" content="Search local businesses, see photos and prices, and message the owner on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B8431F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3Ei%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Syne";src:url(fonts/syne-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Onest";src:url(fonts/onest-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --text:#111110;--text-muted:#5A5953;--bg:#FBFAF7;--surface:#FFFFFF;--tint:#FAECE7;--mint:#E1F5EE;--sand:#F6EBD3;--clay:#F6C9B5;
+  --line:#8A8880;--accent:#B8431F;--brand:#D85A30;--glow:#F2784B;--on-accent:#FFFFFF;
+  --dark:#1A1412;--dark-2:#2C231F;--on-dark:#FBFAF7;--on-dark-muted:#CFC8BF;
+  --danger:#A3261C;--ok:#0B5A3C;--ok-bg:#DDF1E7;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+  --r1:8px;--r2:12px;--r3:20px;--r4:32px;
+  --serif:"Syne",system-ui,sans-serif;--sans:"Onest",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.5 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:var(--r1)}
+.dark :focus-visible{outline-color:var(--glow)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(var(--s4),4vw)}
+h1,h2,h3{font-family:var(--serif);font-weight:800;text-wrap:balance}
+h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.05;letter-spacing:-.03em}
+h2{font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;letter-spacing:-.02em}
+h3{font-size:1.375rem;line-height:1.2;letter-spacing:-.01em}
+p{text-wrap:pretty;max-width:65ch}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 1.5rem var(--serif);text-decoration:none;letter-spacing:-.02em}
+.top nav{display:flex;gap:var(--s6)}
+.top nav a:not(.btn){text-decoration:none;color:var(--text-muted);min-height:44px;display:flex;align-items:center;transition:color .15s ease}
+.top nav a:not(.btn):hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s6);background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.btn:hover{background:#993C1D}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.7;cursor:progress}
+.btn.glow{background:var(--glow);color:var(--dark)}
+.btn.glow:hover{background:#FF8C61}
+.btn.ghost{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 2px var(--on-dark-muted)}
+.btn.ghost:hover{background:var(--dark-2)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--s8);align-items:center;padding-block:var(--s7) var(--s9)}
+.lead{font-size:1.25rem;margin-top:var(--s5);color:var(--text-muted)}
+.mark{position:relative;display:inline-block;white-space:nowrap}
+.mark svg{position:absolute;left:-8%;top:-14%;width:116%;height:128%;overflow:visible;pointer-events:none}
+.mark path{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.actions{margin-top:var(--s6)}
+.resident{margin-top:var(--s7);max-width:440px}
+.resident label{display:block;font-weight:600;margin-bottom:var(--s2)}
+.resident .row{display:flex;gap:var(--s2)}
+.resident .btn{background:var(--text);padding:0 var(--s5)}
+.resident .btn:hover{background:#3A3935}
+.collage{position:relative;min-height:600px}
+.pcard{position:absolute;width:44%;aspect-ratio:3/4;border-radius:24px;padding:var(--s4);display:flex;align-items:flex-end;font:700 1.125rem/1.15 var(--serif);letter-spacing:-.01em}
+.pcard:nth-child(1){left:0;top:6%;transform:rotate(-6deg);background:var(--tint)}
+.pcard:nth-child(2){right:0;top:0;transform:rotate(5deg);background:var(--mint)}
+.pcard:nth-child(3){left:3%;bottom:0;transform:rotate(4deg);background:var(--sand)}
+.pcard:nth-child(4){right:2%;bottom:4%;transform:rotate(-4deg);background:var(--clay)}
+.phone{position:absolute;z-index:2;left:50%;top:40%;transform:translate(-50%,-50%);width:min(250px,52%);background:var(--dark);border-radius:36px;padding:10px;box-shadow:0 16px 40px rgba(17,17,16,.25)}
+.screen{background:var(--surface);border-radius:28px;padding:var(--s5) var(--s3) var(--s4);min-height:340px;font-size:.8125rem}
+.screen b{font:800 1.125rem var(--serif);display:block;margin-bottom:var(--s3)}
+.bub{padding:var(--s2) var(--s3);border-radius:16px;margin-bottom:var(--s2);line-height:1.35;max-width:88%}
+.bub.me{background:var(--dark);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bub.bot{background:var(--tint);border-bottom-left-radius:4px}
+.res{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+.res i{width:34px;height:34px;border-radius:var(--r1);flex:none;display:grid;place-items:center;font:normal 600 .8125rem var(--sans);color:#fff}
+.res strong{display:block;line-height:1.2}
+.res small{color:var(--text-muted);font-size:.75rem}
+.cap{font-size:.875rem;color:var(--text-muted);margin-top:var(--s4);text-align:center}
+
+/* audience cards */
+.who{padding-block:var(--s9)}
+.who>h2{max-width:20ch;margin-bottom:var(--s7)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.acard{border-radius:var(--r4);padding:var(--s7);display:flex;flex-direction:column;gap:var(--s5)}
+.acard p{color:var(--text-muted)}
+.avis{border-radius:var(--r3);aspect-ratio:16/10;background:rgba(17,17,16,.06);display:grid;place-items:center;padding:var(--s5);text-align:center;font:700 1.5rem/1.2 var(--serif);letter-spacing:-.01em}
+.acard.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:var(--s8)}
+.acard.wide>div{flex:1}
+.acard.wide .avis{flex:1}
+.acard .btn{align-self:flex-start;margin-top:var(--s3)}
+
+/* dark bands */
+.dark{background:var(--dark);color:var(--on-dark);border-radius:var(--r4);padding:var(--s9) var(--s7)}
+.dark p{color:var(--on-dark-muted)}
+.ask{text-align:center}
+.ask h2{max-width:18ch;margin:0 auto var(--s7)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:center;max-width:820px;margin:0 auto var(--s7)}
+.chip{background:var(--dark-2);border-radius:999px;padding:var(--s3) var(--s5);font-size:1rem}
+.how{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s9);align-items:center;padding-block:var(--s10)}
+.sun{width:min(380px,90%);margin-inline:auto;aspect-ratio:1}
+.sun circle{fill:var(--brand)}.sun path,.sun .pin{fill:#fff}
+.how h2{margin-bottom:var(--s7)}
+.steps{display:grid;gap:var(--s6)}
+.step{display:flex;gap:var(--s4)}
+.step svg{width:44px;height:44px;padding:10px;background:var(--tint);border-radius:var(--r2);stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.step h3{margin-bottom:var(--s1)}
+.step p{color:var(--text-muted)}
+.find{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s8);align-items:center}
+.find p.big{font:700 clamp(1.5rem,2.8vw,2.125rem)/1.35 var(--serif);letter-spacing:-.02em;color:var(--on-dark);max-width:30ch}
+.find p.big span{color:var(--on-dark-muted)}
+.mid-pad{padding-block:0 var(--s9)}
+.close{text-align:center;margin-block:var(--s9) var(--s9)}
+.close .sun{width:min(180px,50%);margin-bottom:var(--s6)}
+.close h2{margin:0 auto var(--s4);max-width:16ch}
+.close p{margin:0 auto var(--s6)}
+.close .row{display:flex;gap:var(--s4);justify-content:center;flex-wrap:wrap}
+footer{padding-block:var(--s7);color:var(--text-muted);font-size:.9375rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s4)}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:860px){
+  .hero,.how,.find{grid-template-columns:1fr;gap:var(--s7)}
+  .collage{min-height:520px}.pcard{font-size:.9375rem}
+  .cards{grid-template-columns:1fr}.acard.wide{flex-direction:column;align-items:stretch}.acard{padding:var(--s5)}
+  .dark{padding:var(--s7) var(--s5)}.how{padding-block:var(--s8)}
+  .top nav{gap:var(--s4)}
+}
+body{overflow-x:clip}
+.top{background:var(--surface);border-radius:999px;padding:var(--s2) var(--s2) var(--s2) var(--s6);margin-top:var(--s4);box-shadow:inset 0 0 0 1px rgba(17,17,16,.08)}
+.top nav{align-items:center}
+.btn.ink{background:var(--text);min-height:44px;padding:0 var(--s5)}
+.btn.ink:hover{background:#3A3935}
+.pcard:nth-child(1){left:-9%}.pcard:nth-child(2){right:-9%}.pcard:nth-child(3){left:-5%}.pcard:nth-child(4){right:-5%}
+.sheet{position:absolute;z-index:3;left:50%;bottom:3%;transform:translateX(-50%);width:min(290px,62%);background:var(--surface);border-radius:var(--r3);padding:var(--s4);box-shadow:0 16px 40px rgba(17,17,16,.18);font-size:.8125rem}
+.sheet b{font:600 .8125rem var(--sans);display:block;color:var(--text-muted)}
+.res em{margin-left:auto;font-style:normal;font-weight:600;font-size:.75rem;color:var(--ok);white-space:nowrap}
+.res em.late{color:var(--text-muted)}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s3);margin-top:var(--s7)}
+.fcard{background:var(--dark-2);border-radius:var(--r3);padding:var(--s5)}
+.fcard h3{font-size:1.125rem;margin-bottom:var(--s2)}
+.fcard p{font-size:.9375rem}
+.fcard:nth-child(1),.fcard:nth-child(4){grid-column:span 4}.fcard:nth-child(2),.fcard:nth-child(3){grid-column:span 2}.fcard:nth-child(5),.fcard:nth-child(6){grid-column:span 3}
+.fmore{margin-top:var(--s5)}
+.faq{padding-block:var(--s9)}
+.faq-panel{background:var(--tint);border-radius:var(--r4);padding:var(--s8) var(--s7);display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s8);align-items:start}
+.faq-panel>div:first-child p{margin-top:var(--s4);color:var(--text-muted)}
+.faq-list{display:grid;gap:var(--s3)}
+details{background:var(--surface);border-radius:var(--r3)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:var(--s4);align-items:center;min-height:64px;padding:var(--s3) var(--s5);font-weight:600;cursor:pointer;border-radius:var(--r3)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--text-muted)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 var(--s5) var(--s5);color:var(--text-muted)}
+.close{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--s7);align-items:center;text-align:left}
+.close h2{margin:0 0 var(--s4)}.close p{margin:0 0 var(--s6)}
+.close .sun{width:min(340px,100%);margin:0}
+.close .row{justify-content:flex-start}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fcard:nth-child(n){grid-column:auto}.faq-panel{grid-template-columns:1fr;padding:var(--s6) var(--s4)}.close{grid-template-columns:1fr}.close .sun{order:-1;width:min(220px,60%)}.collage{min-height:580px}}
+@media(max-width:640px){.top{padding-left:var(--s4)}.top nav a:not(.btn){display:none}}
+@media(max-width:420px){.resident .row{flex-direction:column}}
+/* business + form */
+.biz{background:var(--tint);padding-block:var(--s9)}
+.biz-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s8);align-items:start}
+.biz-intro p+p{margin-top:var(--s4)}
+.biz-intro h2{margin-bottom:var(--s5)}
+.form{background:var(--surface);border-radius:var(--r3);padding:var(--s7)}
+.form h3{margin:var(--s7) 0 var(--s4)}
+.form h3:first-child{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.field{margin-bottom:var(--s4)}
+.field label,.field .lbl{display:block;font-weight:600;margin-bottom:var(--s2);font-size:.9375rem}
+.field .hint{font-weight:400;color:var(--text-muted)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:48px;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r1);background:var(--surface);font:inherit;color:var(--text);transition:border-color .15s ease}
+textarea{min-height:96px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--text)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--danger)}
+.err{color:var(--danger);font-size:.875rem;margin-top:var(--s2);min-height:0}
+.checks{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.checks label{display:flex;gap:var(--s2);align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r2);font-weight:500;cursor:pointer;margin:0}
+.checks input{width:18px;height:18px;accent-color:var(--accent)}
+.consent{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s6) 0 var(--s5);font-size:.9375rem;cursor:pointer}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.hp{position:absolute;left:-9999px}
+.form .btn{width:100%}
+.msg{margin-top:var(--s4);padding:var(--s4);border-radius:var(--r1);display:none}
+.msg.ok{display:block;background:var(--ok-bg);color:var(--ok)}
+.msg.bad{display:block;color:var(--danger)}
+
+/* privacy + footer */
+.privacy{padding-block:var(--s9)}
+.privacy .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7) var(--s8);margin-top:var(--s7)}
+.privacy h3{margin-bottom:var(--s2)}
+.privacy ul{padding-left:var(--s5)}
+.privacy li{margin-top:var(--s2)}
+footer{padding-block:var(--s7);color:var(--text-muted);font-size:.9375rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s4)}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+@media(max-width:860px){
+  .hero,.about,.biz-grid,.privacy .cols{grid-template-columns:1fr;gap:var(--s7)}
+  .hero{padding-block:var(--s6) var(--s9)}
+  .top nav{gap:var(--s4)}
+  .form{padding:var(--s5)}
+  .two{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:active{transform:none}}
+
+/* review round: layout and overrides */
+.resident .btn{border-radius:var(--r1);white-space:nowrap;flex:none}
+.rnote{display:block;margin-top:var(--s2);color:var(--text-muted);font-size:.875rem}
+.feat{padding-block:var(--s9)}
+.feat h2{max-width:20ch}
+.feat .sub{margin:var(--s3) 0 var(--s7);color:var(--text-muted)}
+.fpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s7) var(--s7);background:var(--surface);border-radius:var(--r4);padding:var(--s7)}
+.fcell svg{width:28px;height:28px;stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-bottom:var(--s3)}
+.fcell h3{font-size:1.125rem;margin-bottom:var(--s2)}
+.fcell p{font-size:.9375rem;color:var(--text-muted)}
+.find2{padding-block:var(--s9) var(--s7)}
+.find2 .sub{margin:var(--s3) 0 var(--s6);color:var(--text-muted)}
+.pills{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.pill{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s4) var(--s6);border-radius:28px}
+.pill strong{font:700 1.0625rem var(--serif)}
+.pill span{font-size:.9375rem;color:var(--text-muted)}
+.biz-grid{grid-template-columns:1fr;max-width:900px;margin-inline:auto;gap:var(--s7)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s6)}
+.tile{background:var(--surface);border-radius:var(--r3);padding:var(--s4) var(--s5);font-size:.9375rem;color:var(--text-muted)}
+.tile strong{display:block;color:var(--text);margin-bottom:var(--s1)}
+.privacy .cols{display:block;max-width:760px;margin-top:var(--s6)}
+.privacy .cols>div{margin-top:var(--s6)}
+.privacy h3{font:700 1rem var(--sans);margin-bottom:var(--s2)}
+.akure{width:min(340px,100%);aspect-ratio:1;border-radius:50%;background:var(--brand);overflow:hidden}
+.akure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.fpanel{grid-template-columns:1fr;padding:var(--s5)}.tiles{grid-template-columns:1fr}.close .akure{order:-1;width:min(220px,60%)}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="top">
+  <a class="logo" href="#">Itosi</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a><a class="btn ink" href="#join">List your business</a></nav>
+</div></header>
+<main>
+<!-- HERO IMAGE: when your final hero image (cards, phone and results) is ready, replace the whole <div class="collage"> with <img src="images/hero.webp" width="640" height="680" alt="..."> -->
+<section class="wrap hero" id="notify">
+  <div>
+    <h1>Every business in Ondo State, starting with <span class="mark">Akure<svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M20 40C6 18 70 4 140 8c52 4 66 28 30 46-34 14-112 14-150-4C-6 36 20 16 58 10"/></svg></span>.</h1>
+    <p class="lead">Search salons, restaurants, mechanics and clinics. See photos and prices. Message the owner on WhatsApp.</p>
+    <div class="actions"><a class="btn" href="#join">List your business for free</a></div>
+    <form class="resident" id="res-form" novalidate>
+      <label for="res-email">Just looking for places? Get notified when Itosi launches.</label>
+      <div class="row"><input type="email" id="res-email" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com"><button class="btn" type="submit" id="res-btn">Notify me</button></div>
+      <small class="rnote">We will email you once, when Itosi launches. No spam.</small>
+      <p class="err" id="res-msg" role="status"></p>
+    </form>
+  </div>
+  <figure>
+    <div class="collage">
+      <div class="pcard">A barber near FUTA, open now</div>
+      <div class="pcard">Hotel for a wedding weekend</div>
+      <div class="pcard">Who fixes AC in Alagbaka?</div>
+      <div class="pcard">Pepper soup for tonight</div>
+      <div class="phone" aria-hidden="true"><div class="screen">
+        <b>Itosi</b>
+        <div class="bub me">Barber near FUTA, open now</div>
+        <div class="bub bot">Three barbers match. Tap one to message them.</div>
+      </div></div>
+      <div class="sheet" aria-hidden="true"><b>Sorted for you near FUTA</b>
+        <div class="res"><i style="background:#B8431F">S</i><div><strong>Sharp Cuts Barbers</strong><small>FUTA Road, 4.6</small></div><em>Open now</em></div>
+        <div class="res"><i style="background:#0B5A3C">C</i><div><strong>Clean Fade Studio</strong><small>Oba-Ile, 4.5</small></div><em>Open now</em></div>
+        <div class="res"><i style="background:#4A3F8C">R</i><div><strong>Royal Kings Barbers</strong><small>Alagbaka, 4.3</small></div><em class="late">Closes 8pm</em></div></div>
+    </div>
+    <figcaption class="cap">A preview of the app. Names are examples.</figcaption>
+  </figure>
+</section>
+<section class="wrap who" id="about">
+  <h2>Made for everyone who looks for a business in Akure.</h2>
+  <div class="cards">
+    <div class="acard" style="background:var(--tint)"><div class="avis">Who sells fresh fish near Oba-Ile?</div><h3>Find what you need near you.</h3><p>Search by name, category or area, compare your options, and message the business. No more asking around or scrolling through pages.</p></div>
+    <div class="acard" style="background:var(--mint)"><div class="avis">Best hotel near the stadium?</div><h3>Find your way around a new city.</h3><p>Hotels, restaurants and places to relax, with the address and area shown. Made for anyone in Akure for a wedding, work or a weekend.</p></div>
+    <div class="acard wide" style="background:var(--sand)"><div><h3>Get found by people who are ready to buy.</h3><p style="margin-top:var(--s3)">Your business gets its own page with photos, services and prices. Customers call or message you directly. A basic listing is free.</p><a class="btn" href="#join">List your business</a></div><div class="avis">Your page. Your photos. Your WhatsApp.</div></div>
+  </div>
+</section>
+<section class="wrap feat"><h2>One place to look, instead of asking around.</h2><p class="sub">Everything you need to find your way around Ondo State, whether you are a resident, a visitor or a business owner. Starting with Akure.</p><div class="fpanel"><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><h3>Search by name, category or area</h3><p>Looking for a barber near FUTA or a clinic in Alagbaka? Type it in and see every match, with photos and prices.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>See where it is</h3><p>Every listing shows its location, so you can go straight there.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Message in one tap</h3><p>Call or WhatsApp the owner directly from the listing.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg><h3>Reviews from customers</h3><p>Coming after launch, so you can read what people say before you spend.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h3>News and events</h3><p>New openings and what is happening around the city, in one feed.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg><h3>What is trending</h3><p>New openings and crowd favourites across the city, so you find good places early.</p></div></div></section>
+<section class="wrap mid-pad"><div class="dark ask">
+  <h2>Whatever you are looking for, start with a search.</h2>
+  <div class="chips"><span class="chip">A barber near FUTA, open now</span><span class="chip">Hotel for a wedding weekend</span><span class="chip">Who fixes AC in Alagbaka?</span><span class="chip">Pepper soup for tonight</span><span class="chip">A tailor for aso ebi</span><span class="chip">A pharmacy open late</span></div>
+  <a class="btn glow" href="#notify">Get notified at launch</a>
+</div></section>
+<section class="wrap find2"><h2>What you will find</h2><p class="sub">Listings across the everyday businesses people search for.</p><div class="pills"><div class="pill" style="background:var(--tint)"><strong>Food and drink</strong><span>Restaurants, bukas, bakeries and caterers</span></div><div class="pill" style="background:var(--mint)"><strong>Beauty and barbers</strong><span>Salons, barbers, nail studios and spas</span></div><div class="pill" style="background:var(--sand)"><strong>Health</strong><span>Clinics, pharmacies and diagnostic centres</span></div><div class="pill" style="background:var(--surface)"><strong>Hotels and stays</strong><span>Hotels, guest houses and short lets</span></div><div class="pill" style="background:var(--tint)"><strong>Shops and fashion</strong><span>Supermarkets, phone shops, tailors and boutiques</span></div><div class="pill" style="background:var(--mint)"><strong>Home and auto</strong><span>Mechanics, electricians, plumbers and cleaners</span></div><div class="pill" style="background:var(--sand)"><strong>And more</strong><span>Event centres, schools, delivery riders and more</span></div></div></section>
+<section class="wrap how" id="how">
+  <svg class="sun" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100"/><path d="M100 150s-34-30-34-58a34 34 0 0 1 68 0c0 28-34 58-34 58z"/><circle cx="100" cy="92" r="12" fill="#D85A30"/></svg>
+  <div>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><div><h3>Search</h3><p>Find a business by name, category or area.</p></div></div>
+      <div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><div><h3>Compare</h3><p>See photos, services, price range and location.</p></div></div>
+      <div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><div><h3>Contact</h3><p>Message or call the business directly. No middleman.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="wrap faq" id="faq"><div class="faq-panel">
+  <div><h2>Questions, answered.</h2><p>Cannot find what you are looking for? Email <a class="contact-email" href="#">our contact email</a>.</p></div>
+  <div class="faq-list">
+    <details><summary>Is Itosi free to use?</summary><p>Yes. Searching and contacting businesses will be free for everyone.</p></details>
+    <details><summary>How do I list my business?</summary><p>Fill in the form on this page. We will message you on WhatsApp to set up your page. A basic listing is free.</p></details>
+    <details><summary>When does Itosi launch?</summary><p>We do not have a date yet. We are signing up our first businesses now, and everyone on the list will hear first.</p></details>
+    <details><summary>Who can see my details?</summary><p>Only the Itosi founder can see what you submit. Your business details are published only after you agree. The privacy notice below has the full details.</p></details>
+    <details><summary>Is Itosi only for Akure?</summary><p>We are starting in Akure and plan to grow across Ondo State.</p></details>
+  </div></div></section>
+<section class="biz" id="join">
+  <div class="wrap biz-grid">
+    <div class="biz-intro">
+      <h2>Get found by customers in Akure. Free for early businesses.</h2>
+      <p>We are signing up our first businesses before launch. Join the waitlist and we will contact you to set up your listing.</p>
+      <div class="tiles">
+        <div class="tile"><strong>No website needed</strong>Your business gets its own page with photos, services and prices.</div>
+        <div class="tile"><strong>Customers contact you directly</strong>Calls and WhatsApp messages go straight to you.</div>
+        <div class="tile"><strong>Free to start</strong>A basic listing is free. Paid options may come later, and you choose.</div>
+        <div class="tile"><strong>We help you set up</strong>We will reach out to collect photos and details with you.</div>
+      </div>
+    </div>
+
+    <form class="form" id="biz-form" novalidate>
+      <h3>About your business</h3>
+      <div class="two">
+        <div class="field"><label for="f-biz">Business name</label><input type="text" id="f-biz" name="business_name" autocomplete="organization" required><p class="err" id="e-f-biz"></p></div>
+        <div class="field"><label for="f-cat">Category</label>
+          <select id="f-cat" name="category" required>
+            <option value="">Choose one</option>
+            <option>Food and restaurants</option><option>Salon, barber and beauty</option><option>Hotels and short lets</option>
+            <option>Health, clinics and pharmacy</option><option>Shops and retail</option><option>Fashion and tailoring</option>
+            <option>Phones and electronics</option><option>Mechanics and auto</option><option>Event centres and services</option>
+            <option>Home services</option><option>Schools and training</option><option>Logistics and delivery</option><option>Other</option>
+          </select><p class="err" id="e-f-cat"></p></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-area">Area in Akure</label><input type="text" id="f-area" name="area" placeholder="Alagbaka, Oba-Ile, FUTA Road" required><p class="err" id="e-f-area"></p></div>
+        <div class="field"><label for="f-age">How long have you operated? <span class="hint">Optional</span></label>
+          <select id="f-age" name="years_operating"><option value="">Choose one</option><option>Not yet started</option><option>Less than 1 year</option><option>1 to 3 years</option><option>More than 3 years</option></select></div>
+      </div>
+
+      <h3>How we reach you</h3>
+      <div class="two">
+        <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" name="contact_name" autocomplete="name" required><p class="err" id="e-f-name"></p></div>
+        <div class="field"><label for="f-wa">WhatsApp number</label><input type="tel" id="f-wa" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" required><p class="err" id="e-f-wa"></p></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-email">Email <span class="hint">Optional</span></label><input type="email" id="f-email" name="email" inputmode="email" autocomplete="email"></div>
+        <div class="field"><label for="f-ig">Instagram handle <span class="hint">Optional</span></label><input type="text" id="f-ig" name="social_handle" placeholder="@yourbusiness" autocapitalize="none"></div>
+      </div>
+
+      <h3>Help us build the right thing</h3>
+      <div class="field"><span class="lbl">How do customers find you today? <span class="hint">Optional</span></span>
+        <div class="checks">
+          <label><input type="checkbox" name="channels" value="Word of mouth">Word of mouth</label>
+          <label><input type="checkbox" name="channels" value="Instagram">Instagram</label>
+          <label><input type="checkbox" name="channels" value="WhatsApp">WhatsApp</label>
+          <label><input type="checkbox" name="channels" value="Walk-ins">Walk-ins</label>
+          <label><input type="checkbox" name="channels" value="Google Maps">Google Maps</label>
+        </div></div>
+      <div class="field"><label for="f-ch">What is hardest about getting customers? <span class="hint">Optional</span></label><textarea id="f-ch" name="challenge" maxlength="400"></textarea></div>
+      <div class="field"><label for="f-pay">What would you pay each month for more visibility, if it brought you customers? <span class="hint">Optional</span></label>
+        <select id="f-pay" name="willing_to_pay"><option value="">Choose one</option><option>Nothing, I only want the free listing</option><option>Up to ₦5,000</option><option>₦5,000 to ₦10,000</option><option>More than ₦10,000</option><option>Not sure yet</option></select></div>
+
+      <label class="consent"><input type="checkbox" id="f-consent" name="consent" required>
+        <span>I agree that Itosi may store these details and contact me about my listing and the launch. I have read the <a href="#privacy">privacy notice</a>, and I can ask to see, correct or delete my data at any time.</span></label>
+      <p class="err" id="e-f-consent" style="margin-top:calc(var(--s3)*-1);margin-bottom:var(--s4)"></p>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="f-btn">Join the business waitlist</button>
+      <p class="msg" id="f-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+<section class="wrap privacy" id="privacy">
+  <h2>How we handle your information.</h2>
+  <div class="cols">
+    <div><h3>What we collect</h3><p>Only what you type into our forms: business details, your name, your WhatsApp number and any optional answers. We never ask for bank details, BVN, NIN or ID numbers. Please do not send them to us.</p></div>
+    <div><h3>Why we collect it</h3><ul><li>To contact you about your listing and the launch.</li><li>To learn which businesses want to join and what they need.</li><li>We use answers in combined form to shape the product, and never publish your details without your permission.</li></ul></div>
+    <div><h3>How it is stored and protected</h3><p>Your details are stored with our form provider and in a private spreadsheet that only the Itosi founder can access. We use accounts protected by strong passwords and two-step verification. We do not sell your information or share it with advertisers. We will only share it with a service provider when needed to run Itosi, and never without a duty to protect it.</p></div>
+    <div><h3>How long we keep it</h3><p>Until you ask us to delete it, or 12 months after launch if you have not become an active listing, whichever comes first.</p></div>
+    <div><h3>Your rights</h3><p>Under the Nigeria Data Protection Act 2023 you can ask to see, correct or delete your data, and withdraw consent at any time. Email <a class="contact-email" href="#">our contact email</a> and we will reply within 30 days. You can also complain to the Nigeria Data Protection Commission.</p></div>
+    <div><h3>Terms of the waitlist</h3><ul><li>Joining does not guarantee a listing or a launch date.</li><li>Basic listings are free. Any paid feature will be optional and explained before you pay.</li><li>What you submit must be accurate and about your own business.</li></ul></div>
+  </div>
+</section>
+<section class="wrap"><div class="dark close"><div><h2>Akure first. Ondo State next.</h2><p>Join the waitlist and help us decide which businesses to sign up first.</p><div class="row"><a class="btn glow" href="#join">List your business</a><a class="btn ghost" href="#notify">Get notified at launch</a></div></div><div class="akure"><img src="images/akure.jpg" width="340" height="340" alt="Akure, Ondo State" onerror="this.remove()"></div></div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Itosi. Starting in Akure, Ondo State.</span>
+    <a class="contact-email" href="#">Contact us</a>
+  </div>
+</footer>
+
+<script>
+// Setup: paste your Google Apps Script web app URL (ends in /exec) and your email.
+const SHEETS_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+const CONTACT_EMAIL = 'YOUR-EMAIL@example.com';
+
+document.querySelectorAll('.contact-email').forEach(a => {
+  a.href = 'mailto:' + CONTACT_EMAIL;
+  if (a.textContent === 'our contact email') a.textContent = CONTACT_EMAIL;
+});
+
+const form = document.getElementById('biz-form');
+const rules = {
+  'f-biz': v => v.trim() ? '' : 'Enter your business name.',
+  'f-cat': v => v ? '' : 'Choose a category.',
+  'f-area': v => v.trim() ? '' : 'Enter the area your business is in.',
+  'f-name': v => v.trim() ? '' : 'Enter your name.',
+  'f-wa': v => /^(\+?234|0)[789][01]\d{8}$/.test(v.replace(/[\s-]/g, '')) ? '' : 'Enter a Nigerian number, for example 0801 234 5678.'
+};
+function check(id) {
+  const el = document.getElementById(id), msg = rules[id](el.value);
+  el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  el.setAttribute('aria-describedby', 'e-' + id);
+  document.getElementById('e-' + id).textContent = msg;
+  return !msg;
+}
+Object.keys(rules).forEach(id => document.getElementById(id).addEventListener('blur', () => check(id)));
+
+function clean(v) { return /^[=+\-@]/.test(v) ? "'" + v : v; }
+async function send(data, btn, idle, busy) {
+  btn.disabled = true; btn.textContent = busy;
+  try {
+    if (SHEETS_URL.includes('PASTE_YOUR')) throw new Error('not-connected');
+    const r = await fetch(SHEETS_URL, { method: 'POST', body: JSON.stringify(data) });
+    const j = await r.json();
+    if (j.result !== 'success') throw new Error('failed');
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, why: e.message };
+  } finally { btn.disabled = false; btn.textContent = idle; }
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('f-msg'); msg.className = 'msg';
+  if (form.website.value) return;
+  const valid = Object.keys(rules).map(check).every(Boolean);
+  const consent = document.getElementById('f-consent');
+  document.getElementById('e-f-consent').textContent = consent.checked ? '' : 'Tick this box so we can store your details.';
+  if (!valid || !consent.checked) { (form.querySelector('[aria-invalid=true]') || consent).focus(); return; }
+  const d = {}; new FormData(form).forEach((v, k) => { d[k] = clean(String(v)); });
+  d.type = 'business'; d.channels = [...form.querySelectorAll('[name=channels]:checked')].map(i => i.value).join(', ');
+  d.consent_given = new Date().toISOString(); delete d.website;
+  const res = await send(d, document.getElementById('f-btn'), 'Join the business waitlist', 'Sending…');
+  if (res.ok) { form.reset(); msg.className = 'msg ok'; msg.textContent = 'Thank you. You are on the list, and we will message you on WhatsApp soon.'; }
+  else { msg.className = 'msg bad'; msg.textContent = res.why === 'not-connected' ? 'The form is not connected yet. Add the Google Sheets URL in the page setup.' : 'That did not send. Your answers are still here, so please try again.'; }
+});
+
+document.getElementById('res-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const em = document.getElementById('res-email'), out = document.getElementById('res-msg');
+  if (!/^\S+@\S+\.\S+$/.test(em.value)) { em.setAttribute('aria-invalid', 'true'); out.style.color = 'var(--danger)'; out.textContent = 'Enter a valid email address.'; return; }
+  em.setAttribute('aria-invalid', 'false');
+  const res = await send({ type: 'resident', email: clean(em.value), consent_given: new Date().toISOString() }, document.getElementById('res-btn'), 'Notify me', 'Sending…');
+  out.style.color = res.ok ? 'var(--ok)' : 'var(--danger)';
+  out.textContent = res.ok ? 'Thank you. We will email you when Itosi launches.' : (res.why === 'not-connected' ? 'The form is not connected yet.' : 'That did not send. Please try again.');
+  if (res.ok) em.value = '';
+});
+</script>
+</body>
+</html>
