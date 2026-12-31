@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Itosi: every business in Ondo State, starting with Akure</title>
-<meta name="description" content="Search local businesses, see photos and prices, and message the owner on WhatsApp. Starting with Akure.">
+<title>Itosi: find what you need in Akure</title>
+<meta name="description" content="Itosi helps people in Akure find what they need. Business owners can list for free and join the waitlist.">
 <meta name="theme-color" content="#FBFAF7">
-<meta property="og:title" content="Itosi: every business in Ondo State, starting with Akure">
-<meta property="og:description" content="Search local businesses, see photos and prices, and message the owner on WhatsApp.">
+<meta property="og:title" content="Itosi: find what you need in Akure">
+<meta property="og:description" content="List your business for free and be ready to connect with customers when we launch.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B8431F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3Ei%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@ a{color:inherit}
 .dark :focus-visible{outline-color:var(--glow)}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(var(--s4),4vw)}
 h1,h2,h3{font-family:var(--serif);font-weight:800;text-wrap:balance}
-h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.05;letter-spacing:-.03em}
+h1{font-size:clamp(2.125rem,4.2vw,3.25rem);line-height:1.05;letter-spacing:-.03em}
 h2{font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;letter-spacing:-.02em}
 h3{font-size:1.375rem;line-height:1.2;letter-spacing:-.01em}
 p{text-wrap:pretty;max-width:65ch}
@@ -128,7 +128,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   .dark{padding:var(--s7) var(--s5)}.how{padding-block:var(--s8)}
   .top nav{gap:var(--s4)}
 }
-body{overflow-x:clip}
+html,body{overflow-x:hidden}
 .top{background:var(--surface);border-radius:999px;padding:var(--s2) var(--s2) var(--s2) var(--s6);margin-top:var(--s4);box-shadow:inset 0 0 0 1px rgba(17,17,16,.08)}
 .top nav{align-items:center}
 .btn.ink{background:var(--text);min-height:44px;padding:0 var(--s5)}
@@ -235,6 +235,26 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .akure{width:min(340px,100%);aspect-ratio:1;border-radius:50%;background:var(--brand);overflow:hidden}
 .akure img{width:100%;height:100%;object-fit:cover}
 @media(max-width:860px){.fpanel{grid-template-columns:1fr;padding:var(--s5)}.tiles{grid-template-columns:1fr}.close .akure{order:-1;width:min(220px,60%)}}
+
+/* notion brief round */
+.actions{display:flex;flex-wrap:wrap;gap:var(--s5);align-items:center;margin-top:var(--s6)}
+.textlink{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:5px;transition:color .15s ease}
+.textlink:hover{color:var(--accent)}
+.notify{padding-block:0 var(--s9)}
+.notify-box{background:var(--tint);border-radius:var(--r4);padding:var(--s7);display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
+.notify-box p{margin-top:var(--s3);color:var(--text-muted)}
+.notify .resident{margin-top:0;max-width:none}
+@media(max-width:860px){.notify-box{grid-template-columns:1fr;padding:var(--s5)}}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.pcard{align-items:flex-start}
+.pcard:nth-child(3){align-items:flex-end}
+.pcard:nth-child(1),.pcard:nth-child(3){padding-right:6rem}
+.pcard:nth-child(2),.pcard:nth-child(4){padding-left:6rem;text-align:right}
+@media(max-width:860px){.pcard{width:42%;font-size:.8125rem;padding:var(--s3)}.pcard:nth-child(1),.pcard:nth-child(3){left:-3%;padding-right:3rem}.pcard:nth-child(2),.pcard:nth-child(4){right:-3%;padding-left:3rem}}
+.lead{font-size:1.125rem}
+.btn.outline{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--text);white-space:normal;text-align:center;line-height:1.25;padding-block:var(--s2)}
+.btn.outline:hover{background:var(--text);color:var(--bg)}
+@media(max-width:640px){.actions{flex-direction:column;align-items:stretch;gap:var(--s3)}.actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -244,33 +264,27 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 </div></header>
 <main>
 <!-- HERO IMAGE: when your final hero image (cards, phone and results) is ready, replace the whole <div class="collage"> with <img src="images/hero.webp" width="640" height="680" alt="..."> -->
-<section class="wrap hero" id="notify">
+<section class="wrap hero">
   <div>
-    <h1>Every business in Ondo State, starting with <span class="mark">Akure<svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M20 40C6 18 70 4 140 8c52 4 66 28 30 46-34 14-112 14-150-4C-6 36 20 16 58 10"/></svg></span>.</h1>
-    <p class="lead">Search salons, restaurants, mechanics and clinics. See photos and prices. Message the owner on WhatsApp.</p>
-    <div class="actions"><a class="btn" href="#join">List your business for free</a></div>
-    <form class="resident" id="res-form" novalidate>
-      <label for="res-email">Just looking for places? Get notified when Itosi launches.</label>
-      <div class="row"><input type="email" id="res-email" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com"><button class="btn" type="submit" id="res-btn">Notify me</button></div>
-      <small class="rnote">We will email you once, when Itosi launches. No spam.</small>
-      <p class="err" id="res-msg" role="status"></p>
-    </form>
+    <h1>Get your business discovered by more customers in <span class="mark">Akure<svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M20 40C6 18 70 4 140 8c52 4 66 28 30 46-34 14-112 14-150-4C-6 36 20 16 58 10"/></svg></span>.</h1>
+    <p class="lead">Whether you know exactly what you’re looking for or simply need to describe what you need, Itosi makes local discovery easier. From finding a place to eat or a product to buy to discovering a service you need, simply search in everyday language and get connected with the right businesses. We’re starting in Akure, with a vision to serve communities across Ondo State.</p>
+    <div class="actions"><a class="btn" href="#join">List your business for free</a><a class="btn outline" href="#notify">Looking for something? Get launch updates</a></div>
   </div>
   <figure>
     <div class="collage">
-      <div class="pcard">A barber near FUTA, open now</div>
-      <div class="pcard">Hotel for a wedding weekend</div>
-      <div class="pcard">Who fixes AC in Alagbaka?</div>
-      <div class="pcard">Pepper soup for tonight</div>
+      <div class="pcard">A barber near FUTA Road</div>
+      <div class="pcard">Somewhere to stay for a wedding in Akure</div>
+      <div class="pcard">AC repair in Alagbaka</div>
+      <div class="pcard">Where can I find Ofada rice?</div>
       <div class="phone" aria-hidden="true"><div class="screen">
         <b>Itosi</b>
-        <div class="bub me">Barber near FUTA, open now</div>
+        <div class="bub me">A barber near FUTA Road</div>
         <div class="bub bot">Three barbers match. Tap one to message them.</div>
       </div></div>
-      <div class="sheet" aria-hidden="true"><b>Sorted for you near FUTA</b>
-        <div class="res"><i style="background:#B8431F">S</i><div><strong>Sharp Cuts Barbers</strong><small>FUTA Road, 4.6</small></div><em>Open now</em></div>
-        <div class="res"><i style="background:#0B5A3C">C</i><div><strong>Clean Fade Studio</strong><small>Oba-Ile, 4.5</small></div><em>Open now</em></div>
-        <div class="res"><i style="background:#4A3F8C">R</i><div><strong>Royal Kings Barbers</strong><small>Alagbaka, 4.3</small></div><em class="late">Closes 8pm</em></div></div>
+      <div class="sheet" aria-hidden="true"><b>Matches for a barber near FUTA Road</b>
+        <div class="res"><i style="background:#B8431F">S</i><div><strong>Sharp Cuts Barbers</strong><small>FUTA Road</small></div><em>WhatsApp</em></div>
+        <div class="res"><i style="background:#0B5A3C">C</i><div><strong>Clean Fade Studio</strong><small>Oba-Ile</small></div><em>WhatsApp</em></div>
+        <div class="res"><i style="background:#4A3F8C">R</i><div><strong>Royal Kings Barbers</strong><small>Alagbaka</small></div><em>WhatsApp</em></div></div>
     </div>
     <figcaption class="cap">A preview of the app. Names are examples.</figcaption>
   </figure>
@@ -279,26 +293,31 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   <h2>Made for everyone who looks for a business in Akure.</h2>
   <div class="cards">
     <div class="acard" style="background:var(--tint)"><div class="avis">Who sells fresh fish near Oba-Ile?</div><h3>Find what you need near you.</h3><p>Search by name, category or area, compare your options, and message the business. No more asking around or scrolling through pages.</p></div>
-    <div class="acard" style="background:var(--mint)"><div class="avis">Best hotel near the stadium?</div><h3>Find your way around a new city.</h3><p>Hotels, restaurants and places to relax, with the address and area shown. Made for anyone in Akure for a wedding, work or a weekend.</p></div>
+    <div class="acard" style="background:var(--mint)"><div class="avis">Where should I stay for a wedding in Akure?</div><h3>Find your way around a new city.</h3><p>Hotels, restaurants and places to relax, with the address and area shown. Made for anyone in Akure for a wedding, work or a weekend.</p></div>
     <div class="acard wide" style="background:var(--sand)"><div><h3>Get found by people who are ready to buy.</h3><p style="margin-top:var(--s3)">Your business gets its own page with photos, services and prices. Customers call or message you directly. A basic listing is free.</p><a class="btn" href="#join">List your business</a></div><div class="avis">Your page. Your photos. Your WhatsApp.</div></div>
   </div>
 </section>
 <section class="wrap feat"><h2>One place to look, instead of asking around.</h2><p class="sub">Everything you need to find your way around Ondo State, whether you are a resident, a visitor or a business owner. Starting with Akure.</p><div class="fpanel"><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><h3>Search by name, category or area</h3><p>Looking for a barber near FUTA or a clinic in Alagbaka? Type it in and see every match, with photos and prices.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>See where it is</h3><p>Every listing shows its location, so you can go straight there.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Message in one tap</h3><p>Call or WhatsApp the owner directly from the listing.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg><h3>Reviews from customers</h3><p>Coming after launch, so you can read what people say before you spend.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h3>News and events</h3><p>New openings and what is happening around the city, in one feed.</p></div><div class="fcell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg><h3>What is trending</h3><p>New openings and crowd favourites across the city, so you find good places early.</p></div></div></section>
 <section class="wrap mid-pad"><div class="dark ask">
   <h2>Whatever you are looking for, start with a search.</h2>
-  <div class="chips"><span class="chip">A barber near FUTA, open now</span><span class="chip">Hotel for a wedding weekend</span><span class="chip">Who fixes AC in Alagbaka?</span><span class="chip">Pepper soup for tonight</span><span class="chip">A tailor for aso ebi</span><span class="chip">A pharmacy open late</span></div>
+  <div class="chips"><span class="chip">Where can I find Ofada rice?</span><span class="chip">Best shawarma in Akure</span><span class="chip">A barber near FUTA Road</span><span class="chip">AC repair in Alagbaka</span><span class="chip">Somewhere to stay for a wedding in Akure</span><span class="chip">A tailor for aso ebi</span></div>
   <a class="btn glow" href="#notify">Get notified at launch</a>
 </div></section>
 <section class="wrap find2"><h2>What you will find</h2><p class="sub">Listings across the everyday businesses people search for.</p><div class="pills"><div class="pill" style="background:var(--tint)"><strong>Food and drink</strong><span>Restaurants, bukas, bakeries and caterers</span></div><div class="pill" style="background:var(--mint)"><strong>Beauty and barbers</strong><span>Salons, barbers, nail studios and spas</span></div><div class="pill" style="background:var(--sand)"><strong>Health</strong><span>Clinics, pharmacies and diagnostic centres</span></div><div class="pill" style="background:var(--surface)"><strong>Hotels and stays</strong><span>Hotels, guest houses and short lets</span></div><div class="pill" style="background:var(--tint)"><strong>Shops and fashion</strong><span>Supermarkets, phone shops, tailors and boutiques</span></div><div class="pill" style="background:var(--mint)"><strong>Home and auto</strong><span>Mechanics, electricians, plumbers and cleaners</span></div><div class="pill" style="background:var(--sand)"><strong>And more</strong><span>Event centres, schools, delivery riders and more</span></div></div></section>
+<section class="wrap notify" id="notify"><div class="notify-box">
+  <div><h2>Looking for something? Get launch updates.</h2><p>Find what you need in Akure. Leave your email and we will message you once, when Itosi launches.</p></div>
+  <form class="resident" id="res-form" novalidate>
+    <label for="res-email">Your email</label>
+    <div class="row"><input type="email" id="res-email" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com"><button class="btn" type="submit" id="res-btn">Notify me</button></div>
+    <small class="rnote">We will email you once, when Itosi launches. No spam.</small>
+    <p class="err" id="res-msg" role="status"></p>
+  </form></div></section>
+
 <section class="wrap how" id="how">
   <svg class="sun" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100"/><path d="M100 150s-34-30-34-58a34 34 0 0 1 68 0c0 28-34 58-34 58z"/><circle cx="100" cy="92" r="12" fill="#D85A30"/></svg>
   <div>
     <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><div><h3>Search</h3><p>Find a business by name, category or area.</p></div></div>
-      <div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/></svg><div><h3>Compare</h3><p>See photos, services, price range and location.</p></div></div>
-      <div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><div><h3>Contact</h3><p>Message or call the business directly. No middleman.</p></div></div>
-    </div>
+    <div class="steps"><div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><div><h3>Describe what you need</h3><p>Type what you are looking for, such as a business name, a category or something like “Ofada rice”.</p></div></div><div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><div><h3>Find relevant options</h3><p>See the businesses that match, with the area they are in.</p></div></div><div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="7" height="14" rx="1.5"/><rect x="13" y="5" width="7" height="14" rx="1.5"/></svg><div><h3>Compare what is available</h3><p>Check photos, services, prices and location where the business has shared them.</p></div></div><div class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><div><h3>Contact the business</h3><p>Message or call the owner directly. Nothing sits between you and them.</p></div></div></div>
   </div>
 </section>
 <section class="wrap faq" id="faq"><div class="faq-panel">
